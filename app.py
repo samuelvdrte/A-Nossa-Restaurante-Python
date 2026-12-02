@@ -2,6 +2,7 @@ import os, json, re, sqlite3, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from functools import wraps
+from flask_cors import CORS
 from flask import Flask, request, jsonify, send_from_directory, g
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
@@ -10,6 +11,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FRONTEND = os.path.join(ROOT, "frontend")
 DB_PATH = os.environ.get("DATABASE_PATH", os.path.join(ROOT, "anossa.db"))
 app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
+
+CORS(app, origins=[
+    "https://a-nossa-restaurante-python-frontend-three.vercel.app"
+])
+
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 app.config["SECRET_KEY"] = os.environ.get("ANOSSA_SEGREDO", "troque-este-segredo-em-producao")
 
