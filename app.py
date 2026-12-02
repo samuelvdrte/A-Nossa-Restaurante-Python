@@ -12,9 +12,17 @@ FRONTEND = os.path.join(ROOT, "frontend")
 DB_PATH = os.environ.get("DATABASE_PATH", os.path.join(ROOT, "anossa.db"))
 app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
 
-CORS(app, origins=[
-    "https://a-nossa-restaurante-python-frontend-three.vercel.app"
-])
+CORS(
+    app,
+    resources={r"/api/*": {
+        "origins": [
+            "https://a-nossa-restaurante-python-frontend-eta.vercel.app",
+            "https://a-nossa-restaurante-python-frontend-three.vercel.app"
+        ],
+        "allow_headers": ["Content-Type", "Authorization"],
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    }}
+)
 
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 app.config["SECRET_KEY"] = os.environ.get("ANOSSA_SEGREDO", "troque-este-segredo-em-producao")
