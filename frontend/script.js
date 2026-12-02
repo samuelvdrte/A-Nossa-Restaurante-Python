@@ -684,17 +684,21 @@ document.addEventListener('error', (e) => {
 /* ================= INICIALIZAÇÃO ================= */
 document.addEventListener('DOMContentLoaded', async () => {
   aplicarTemas();
+  aplicarCardapioDoDia();
   $('#form-login').addEventListener('submit', (e) => enviarAuth(e, 'login'));
   $('#form-registrar').addEventListener('submit', (e) => enviarAuth(e, 'registrar'));
   $('#checkout-form').addEventListener('submit', finalizarPedido);
-  ['custom-proteina', 'custom-guarnicao', 'custom-extra'].forEach((id) => $('#' + id).addEventListener('change', atualizarPersonalizado));
+  ['custom-proteina', 'custom-guarnicao', 'custom-extra'].forEach((id) => {
+    $('#' + id).addEventListener('change', atualizarPersonalizado);
+  });
 
   if (!estado.token) return mostrarAuth();
   try {
     const r = await api('/auth/eu', { semSessao: true });
     await entrarNoApp(r.usuario);
   } catch (e) {
-    estado.token = ''; localStorage.removeItem('anossa_token');
+    estado.token = '';
+    localStorage.removeItem('anossa_token');
     mostrarAuth(e.message.startsWith('Não foi possível') ? e.message : '');
   }
 });
